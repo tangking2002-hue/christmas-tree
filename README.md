@@ -35,6 +35,22 @@ window.CHRISTMAS_CONFIG = {
 };
 ```
 
+## 配套 Skill：`christmas-tree-page`
+
+仓库里的 [`skill/christmas-tree-page`](skill/christmas-tree-page) 目录打包了同款「圣诞树祝福网页生成器」Skill：输入朋友昵称和祝福语，就能生成一份新的个性化 `index.html`，不用手工改模板。
+
+- `SKILL.md`：Skill 说明与使用流程
+- `scripts/build_page.py`：把昵称、祝福语安全写入模板的生成脚本
+- `assets/index.template.html`：带 `CHRISTMAS_CONFIG_START / END` 标记的完整网页模板
+
+用法示例：
+
+```bash
+python skill/christmas-tree-page/scripts/build_page.py --name "小满" --message "谢谢你陪我把平凡的日子过得这么有趣。" "希望新的一年，你有越来越多值得开心的小事。" "明年也一起玩吧！" --out index.html
+```
+
+更多参数（`--sign`、`--no-sign`、`--message-file`、`--title-en`、`--title-cn`）见 `SKILL.md`。把 `skill/christmas-tree-page` 整个文件夹放进 Agent 的 `workspace/.user_skills/` 目录，即可作为 Skill 加载使用。
+
 ## 技术说明
 
 - 单文件 HTML，无需安装依赖或构建，浏览器打开即可运行（首次需联网加载 Three.js 与字体）
